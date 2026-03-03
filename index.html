@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All About Me – iEP Questionnaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f7ff;--card:#fff;--blue:#2f80c8;--blue-dark:#1a5c96;--blue-light:#dceeff;--green:#27a96c;--green-light:#d8f5e9;--amber:#f0a500;--amber-light:#fff4d0;--ink:#1a2636;--muted:#5a7090;--border:#cce0f5;--radius:22px;--shadow:0 8px 36px rgba(47,128,200,0.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Atkinson Hyperlegible',sans-serif;background:var(--bg);min-height:100vh;color:var(--ink)}
+.top-bar{background:var(--blue-dark);color:white;padding:9px 18px 8px;display:flex;flex-direction:column;gap:5px;position:sticky;top:0;z-index:200;box-shadow:0 3px 16px rgba(26,92,150,0.28)}
+.top-bar-row1{display:flex;align-items:center;gap:10px;min-height:22px}
+.top-bar-label{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:0.72rem;opacity:0.6;white-space:nowrap;text-transform:uppercase;letter-spacing:0.07em}
+.top-bar-section{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-bar-steps{font-size:0.73rem;opacity:0.65;white-space:nowrap;flex-shrink:0;font-family:'Baloo 2',sans-serif;font-weight:700}
+.top-bar-row2{display:flex;align-items:center;gap:10px}
+.top-bar-track{flex:1;height:6px;background:rgba(255,255,255,0.18);border-radius:99px;overflow:hidden}
+.top-bar-fill{height:100%;background:linear-gradient(90deg,#5fd4a8,#7ec8f0);border-radius:99px;transition:width 0.5s cubic-bezier(.4,0,.2,1);width:0%}
+.top-bar-pct{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:0.8rem;width:32px;text-align:right;opacity:0.85}
+.wrapper{max-width:640px;margin:0 auto;padding:28px 14px 80px}
+.step{display:none;animation:stepIn 0.32s cubic-bezier(.25,.8,.25,1) both}
+.step.active{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border-radius:var(--radius);padding:28px 24px 24px;box-shadow:var(--shadow);border:1.5px solid var(--border)}
+.sec-header{display:flex;align-items:flex-start;gap:13px;margin-bottom:22px}
+.sec-emoji{font-size:2.2rem;line-height:1;flex-shrink:0;margin-top:3px}
+.sec-heading h2{font-family:'Baloo 2',sans-serif;font-size:1.45rem;font-weight:800;color:var(--blue-dark);line-height:1.2;margin-bottom:4px}
+.sec-heading p{font-size:0.88rem;color:var(--muted);line-height:1.55}
+.divider{height:1.5px;background:var(--border);margin:18px 0;border-radius:2px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label,.field-label{display:block;font-size:0.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:7px}
+input[type="text"],input[type="date"],input[type="number"],textarea{width:100%;padding:12px 15px;border:2px solid var(--border);border-radius:12px;font-family:'Atkinson Hyperlegible',sans-serif;font-size:1rem;color:var(--ink);background:#f7fbff;outline:none;transition:border-color .17s,background .17s}
+input:focus,textarea:focus{border-color:var(--blue);background:#fff}
+textarea{resize:vertical;min-height:120px;line-height:1.6}
+.field-row{display:flex;gap:11px;flex-wrap:wrap}
+.field-row .field{flex:1;min-width:130px}
+.radio-group{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.radio-pill{display:flex;align-items:center;gap:7px;padding:10px 16px;border:2px solid var(--border);border-radius:50px;cursor:pointer;font-size:0.92rem;font-weight:600;transition:border-color .14s,background .14s;user-select:none}
+.radio-pill:hover{border-color:var(--blue);background:var(--blue-light)}
+.radio-pill input[type="radio"]{display:none}
+.radio-pill.checked{border-color:var(--blue);background:var(--blue-light);color:var(--blue-dark)}
+.rating-q{padding:14px 0;border-bottom:1px solid #eef5fc}
+.rating-q:last-child{border-bottom:none}
+.rating-q-text{font-size:0.95rem;font-weight:600;margin-bottom:11px;line-height:1.5}
+.rating-options{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rating-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:2px solid var(--border);border-radius:12px;cursor:pointer;background:#f7fbff;transition:border-color .14s,background .14s,transform .11s;user-select:none}
+.rating-btn:hover{border-color:var(--blue);background:var(--blue-light);transform:translateY(-1px)}
+.rating-btn.selected{border-color:var(--blue);background:var(--blue);color:white;transform:translateY(-1px)}
+.rating-btn .r-num{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.2rem;line-height:1}
+.rating-btn .r-label{font-size:0.67rem;font-weight:700;text-align:center;opacity:0.8;line-height:1.2}
+.rating-btn.selected .r-label{opacity:1}
+.subj-block{background:#f7fbff;border:1.5px solid var(--border);border-radius:15px;padding:18px;margin-bottom:14px}
+.subj-block:last-child{margin-bottom:0}
+.subj-name{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.05rem;color:var(--blue-dark);margin-bottom:14px}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.slider-lbl{font-size:0.8rem;font-weight:700;color:var(--muted);width:78px;flex-shrink:0}
+input[type="range"]{flex:1;accent-color:var(--blue);cursor:pointer}
+.slider-val{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;color:var(--blue-dark);width:28px;text-align:center;background:var(--blue-light);border-radius:7px;padding:2px 4px}
+.subj-because{margin-top:8px}
+.subj-because input{font-size:0.92rem;padding:10px 13px}
+.notice{border-radius:13px;padding:14px 16px;font-size:0.88rem;line-height:1.65;margin-bottom:16px;display:flex;gap:11px}
+.notice-amber{background:var(--amber-light);border:1.5px solid #f5d070;color:#6b4400}
+.notice-blue{background:var(--blue-light);border:1.5px solid #a8d0f0;color:#1a4070}
+.notice-green{background:var(--green-light);border:1.5px solid #80d8b0;color:#0d4a2e}
+.notice-icon{font-size:1.25rem;flex-shrink:0;margin-top:1px}
+.saved-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-light);border:1.5px solid #80d8b0;color:#0d5c38;font-size:0.78rem;font-weight:700;padding:5px 11px;border-radius:50px;opacity:0;transition:opacity 0.4s;margin-left:6px}
+.saved-badge.show{opacity:1}
+.btn-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;border-radius:50px;font-family:'Baloo 2',sans-serif;font-size:0.97rem;font-weight:700;border:none;cursor:pointer;transition:transform .13s,box-shadow .13s;text-decoration:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-next{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:white;box-shadow:0 4px 16px rgba(47,128,200,0.33)}
+.btn-next:hover{box-shadow:0 6px 22px rgba(47,128,200,0.48)}
+.btn-back{background:#eef4fc;color:var(--blue-dark)}
+.btn-save{background:var(--amber-light);color:#6b4400;border:2px solid #f5d070}
+.btn-send{background:linear-gradient(135deg,var(--green),#1d8a58);color:white;box-shadow:0 4px 16px rgba(39,169,108,0.33);font-size:1rem;padding:14px 26px}
+.btn-send:hover{box-shadow:0 6px 22px rgba(39,169,108,0.48)}
+.btn-copy{background:#f3f0ff;color:#4b3fa0;border:2px solid #c4b8f5;font-size:1rem;padding:14px 26px}
+.welcome-hero{text-align:center;padding:10px 0 18px}
+.welcome-hero .big-emoji{font-size:4.5rem;display:block;margin-bottom:14px}
+.welcome-hero h1{font-family:'Baloo 2',sans-serif;font-size:2rem;font-weight:800;color:var(--blue-dark);line-height:1.2;margin-bottom:10px}
+.welcome-hero p{font-size:0.97rem;color:var(--muted);line-height:1.65;max-width:460px;margin:0 auto 16px}
+.step-dots{display:flex;justify-content:center;gap:6px;margin:20px 0 0;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s,transform .3s}
+.dot.done{background:var(--green)}
+.dot.current{background:var(--blue);transform:scale(1.4)}
+.consent-box{background:#f0f7ff;border:1.5px solid var(--border);border-radius:12px;padding:13px 15px;font-size:0.88rem;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.email-row{display:flex;gap:11px;flex-wrap:wrap}
+.email-row .field{flex:1;min-width:190px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,40,0.6);z-index:500;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;border-radius:20px;padding:28px 24px;max-width:600px;width:100%;max-height:90vh;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.modal-box h3{font-family:'Baloo 2',sans-serif;font-size:1.3rem;font-weight:800;color:var(--blue-dark)}
+.modal-box p{font-size:0.88rem;color:var(--muted);line-height:1.6}
+.modal-body{flex:1;overflow-y:auto;background:#f7fbff;border:1.5px solid var(--border);border-radius:12px;padding:14px;font-family:monospace;font-size:0.8rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word;min-height:200px;max-height:40vh}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:white;padding:12px 20px;border-radius:13px;font-weight:700;font-size:0.9rem;box-shadow:0 8px 28px rgba(0,0,0,0.22);transition:transform 0.3s cubic-bezier(.25,.8,.25,1);z-index:999;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:500px){.card{padding:18px 14px}.welcome-hero h1{font-size:1.65rem}.rating-options{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="top-bar-row1">
+    <span class="top-bar-label">Now:</span>
+    <span class="top-bar-section" id="topBarSection">Welcome</span>
+    <span class="top-bar-steps" id="topBarSteps">1 / 12</span>
+  </div>
+  <div class="top-bar-row2">
+    <div class="top-bar-track"><div class="top-bar-fill" id="topBarFill"></div></div>
+    <span class="top-bar-pct" id="topBarPct">0%</span>
+  </div>
+</div>
+<div class="wrapper">
+
+<div class="step active" id="step-0">
+  <div class="card">
+    <div class="welcome-hero">
+      <span class="big-emoji">&#11088;</span>
+      <h1>All About Me</h1>
+      <p>This questionnaire helps the adults supporting you to understand you better. There are <strong>no right or wrong answers</strong> — just be yourself!</p>
+    </div>
+    <div class="notice notice-amber"><span class="notice-icon">&#9888;&#65039;</span><div><strong>Keep this page open!</strong><br>Your answers are saved inside the browser as you go. If you close or refresh this tab your answers will be lost. Keep it open until you have sent your answers at the very end.</div></div>
+    <div class="notice notice-blue"><span class="notice-icon">&#128161;</span><div><strong>How it works:</strong><br>The questionnaire is split into <strong>12 short sections</strong> — one at a time. Press <em>Save &amp; Continue</em> at the bottom of each section. You can always go back. The section name and progress bar show at the top!</div></div>
+    <div class="notice notice-green"><span class="notice-icon">&#128231;</span><div><strong>Sending your answers:</strong><br>On the last page click <em>Send My Answers</em>. Your answers are copied to your clipboard and your email app opens ready to paste and send. A copy goes to your Educational Psychologist <strong>and to you</strong>!</div></div>
+    <div class="btn-row" style="justify-content:center;margin-top:20px"><button class="btn btn-next" onclick="goTo(1)">Let's get started! &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-1">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#128100;</span><div class="sec-heading"><h2>About You</h2><p>Let's start with some basic details.</p></div></div>
+    <div class="field"><label for="pupilName">Your Name *</label><input type="text" id="pupilName" placeholder="Write your full name here"></div>
+    <div class="field-row">
+      <div class="field"><label for="dob">Date of Birth</label><input type="date" id="dob"></div>
+      <div class="field"><label for="completionDate">Date Today</label><input type="date" id="completionDate"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="ageYears">Age (Years)</label><input type="number" id="ageYears" placeholder="e.g. 11" min="4" max="25"></div>
+      <div class="field"><label for="ageMonths">Months</label><input type="number" id="ageMonths" placeholder="e.g. 6" min="0" max="11"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="schoolYear">School Year</label><input type="text" id="schoolYear" placeholder="e.g. Year 7"></div>
+      <div class="field"><label for="school">Your School</label><input type="text" id="school" placeholder="School name"></div>
+    </div>
+    <div class="field"><label for="teacher">Teacher / Tutor Name</label><input type="text" id="teacher" placeholder="Your teacher's name"></div>
+    <div class="consent-box">&#128203; I understand that the information in this form will be shared with my parents and any other adults to help me do my best at school.</div>
+    <div class="field"><label for="signature">Print your name here to agree</label><input type="text" id="signature" placeholder="Print your name"></div>
+    <div class="divider"></div>
+    <div class="field">
+      <div class="field-label">Do you wear glasses?</div>
+      <div class="radio-group">
+        <label class="radio-pill" onclick="pickRadio(this,'glasses','No')"><input type="radio" name="glasses" value="No">No</label>
+        <label class="radio-pill" onclick="pickRadio(this,'glasses','Yes - up close')"><input type="radio" name="glasses" value="Yes - up close">Yes - up close</label>
+        <label class="radio-pill" onclick="pickRadio(this,'glasses','Yes - at a distance')"><input type="radio" name="glasses" value="Yes - at a distance">Yes - at a distance</label>
+      </div>
+    </div>
+    <div id="glassesExtra" style="display:none">
+      <div class="field">
+        <div class="field-label">Do you wear your glasses as you should?</div>
+        <div class="radio-group">
+          <label class="radio-pill" onclick="pickRadio(this,'glassesWear','Yes')"><input type="radio" name="glassesWear" value="Yes">Yes</label>
+          <label class="radio-pill" onclick="pickRadio(this,'glassesWear','No')"><input type="radio" name="glassesWear" value="No">No</label>
+        </div>
+      </div>
+      <div id="glassesWhyField" style="display:none" class="field">
+        <label for="glassesWhy">Why not?</label>
+        <textarea id="glassesWhy" placeholder="Tell us why..." style="min-height:80px"></textarea>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(0)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(1)">&#128190; Save</button><span class="saved-badge" id="saved-1">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(1)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-2">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#128172;</span><div class="sec-heading"><h2>Tell Us About Yourself</h2><p>Answer as much or as little as you like.</p></div></div>
+    <div class="field"><label for="importantPeople">Who is important in your life and how do they help you?</label><textarea id="importantPeople" placeholder="e.g. my mum helps me with my homework, my best friend makes me laugh..."></textarea></div>
+    <div class="field"><label for="hobbies">What do you like to do for fun, hobbies, clubs, or sport?</label><textarea id="hobbies" placeholder="Games, sports, art, music, gaming... anything you enjoy!"></textarea></div>
+    <div class="field"><label for="easyAtSchool">What do you find easy and enjoy doing at school / college?</label><textarea id="easyAtSchool" placeholder="What are you good at or enjoy most?"></textarea></div>
+    <div class="field"><label for="difficultAtSchool">What do you find difficult at school / college?</label><textarea id="difficultAtSchool" placeholder="What feels hard or tricky for you?"></textarea></div>
+    <div class="field"><label for="readingType">If you read, what kind of books, magazines, or online reading do you do?</label><textarea id="readingType" placeholder="e.g. comics, football news, fantasy books, YouTube subtitles..." style="min-height:90px"></textarea></div>
+    <div class="field"><label for="readingDiff">What do you find difficult about reading?</label><textarea id="readingDiff" placeholder="Anything that makes reading tricky or tiring?" style="min-height:90px"></textarea></div>
+    <div class="field"><label for="talkStyle">How do you like adults to talk to you?</label><textarea id="talkStyle" placeholder="e.g. slowly, one step at a time, with pictures, being patient with me..."></textarea></div>
+    <div class="field"><label for="pets">Do you have any pets? If yes, what?</label><textarea id="pets" placeholder="e.g. a dog called Biscuit and two goldfish!" style="min-height:90px"></textarea></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(1)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(2)">&#128190; Save</button><span class="saved-badge" id="saved-2">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(2)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-3">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#128218;</span><div class="sec-heading"><h2>Reading</h2><p>Tap the number that best describes how often each thing happens to you.</p></div></div>
+    <div id="reading-qs"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(2)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(3)">&#128190; Save</button><span class="saved-badge" id="saved-3">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(3)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-4">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#9999;&#65039;</span><div class="sec-heading"><h2>Writing and Spelling</h2><p>Tap the number that best describes how often each thing happens to you.</p></div></div>
+    <div id="writing-qs"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(3)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(4)">&#128190; Save</button><span class="saved-badge" id="saved-4">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(4)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-5">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#128483;&#65039;</span><div class="sec-heading"><h2>Speaking and Listening</h2><p>Tap the number that best describes how often each thing happens to you.</p></div></div>
+    <div id="speaking-qs"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(4)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(5)">&#128190; Save</button><span class="saved-badge" id="saved-5">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(5)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-6">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#129309;</span><div class="sec-heading"><h2>Communication with Others</h2><p>Tap the number that best describes how often each thing happens to you.</p></div></div>
+    <div id="comm-qs"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(5)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(6)">&#128190; Save</button><span class="saved-badge" id="saved-6">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(6)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-7">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#129504;</span><div class="sec-heading"><h2>Thinking and Learning</h2><p>Tap the number that best describes how often each thing happens to you.</p></div></div>
+    <div id="thinking-qs"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(6)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(7)">&#128190; Save</button><span class="saved-badge" id="saved-7">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(7)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-8">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#127961;&#65039;</span><div class="sec-heading"><h2>Daily Tasks Outside School</h2><p>Tap the number that best describes how often each thing happens to you.</p></div></div>
+    <div id="daily-qs"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(7)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(8)">&#128190; Save</button><span class="saved-badge" id="saved-8">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(8)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-9">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#127891;</span><div class="sec-heading"><h2>School Subjects</h2><p>Use the sliders: 1 = not much at all, 10 = very good or love it.</p></div></div>
+    <div id="subjects-container"></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(8)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(9)">&#128190; Save</button><span class="saved-badge" id="saved-9">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(9)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-10">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#128161;</span><div class="sec-heading"><h2>A Few More Things...</h2><p>Nearly done - just four last questions!</p></div></div>
+    <div class="field"><label for="adultsHelp">What can the adults do at school to make learning easier for you?</label><textarea id="adultsHelp" placeholder="Any ideas or things that help you... e.g. giving me more time, sitting near the front..."></textarea></div>
+    <div class="field"><label for="dreamJob">What would you like to do for a job one day?</label><textarea id="dreamJob" placeholder="Your dream job or career ideas!" style="min-height:90px"></textarea></div>
+    <div class="field"><label for="anythingElse">Is there anything you would like the adults to know that will make life easier for you?</label><textarea id="anythingElse" placeholder="Anything else you would like to share with us..."></textarea></div>
+    <div class="field"><label for="questions">Any questions you would like to ask?</label><textarea id="questions" placeholder="Any questions for us?" style="min-height:90px"></textarea></div>
+    <div class="btn-row"><button class="btn btn-back" onclick="goTo(9)">&#8592; Back</button><button class="btn btn-save" onclick="saveSection(10)">&#128190; Save</button><span class="saved-badge" id="saved-10">&#10003; Saved!</span><button class="btn btn-next" onclick="saveAndNext(10)">Save &amp; Continue &#8594;</button></div>
+  </div>
+</div>
+
+<div class="step" id="step-11">
+  <div class="card">
+    <div class="sec-header"><span class="sec-emoji">&#128231;</span><div class="sec-heading"><h2>Send Your Answers</h2><p>You have finished - brilliant work! Now let us send your answers.</p></div></div>
+    <div class="notice notice-green"><span class="notice-icon">&#9989;</span><div>Your answers will be sent to your <strong>Educational Psychologist</strong> and a copy to <strong>you</strong>. Fill in both email addresses below.</div></div>
+    <div class="notice notice-blue"><span class="notice-icon">&#128203;</span><div><strong>How sending works:</strong><br>Click <em>Send My Answers</em>. Your answers will be <strong>copied to your clipboard automatically</strong> and your email app will open with the subject and addresses filled in. Just <strong>paste (Ctrl+V or Cmd+V)</strong> into the email body and press Send!</div></div>
+    <div class="email-row">
+      <div class="field"><label for="epEmail">Educational Psychologist Email *</label><input type="text" id="epEmail" placeholder="ep@service.co.uk"></div>
+      <div class="field"><label for="pupilEmail">Your Own Email *</label><input type="text" id="pupilEmail" placeholder="your@email.com"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:22px">
+      <button class="btn btn-send" style="justify-content:center" onclick="sendEmail()">&#128231; Send My Answers</button>
+      <button class="btn btn-copy" style="justify-content:center" onclick="showAnswersModal()">&#128065;&#65039; View / Copy answers first</button>
+    </div>
+    <div class="divider" style="margin-top:24px"></div>
+    <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin-top:14px">All About Me iEP Questionnaire &copy; POPS Oct 2025</p>
+    <div class="btn-row" style="justify-content:center;margin-top:8px"><button class="btn btn-back" onclick="goTo(10)">&#8592; Go back</button></div>
+  </div>
+</div>
+
+</div>
+<div class="step-dots" id="stepDots"></div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h3>&#128203; Your Answers</h3>
+    <p>Your answers are shown below and have been copied to your clipboard. Paste them into an email and send to your Educational Psychologist.</p>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-save" onclick="copyFromModal()">&#128203; Copy to clipboard</button>
+      <button class="btn btn-next" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECTION_NAMES=['Welcome','About You','Tell Us About Yourself','Reading','Writing and Spelling','Speaking and Listening','Communication with Others','Thinking and Learning','Daily Tasks Outside School','School Subjects','A Few More Things','Send Your Answers'];
+const TOTAL_STEPS=12;
+const ratingData={
+  'reading-qs':{prefix:'r',items:["I like to read.","I find reading difficult.","I read words wrong when I read.","I miss out or skip words when I read.","I skip or miss sentences when I read.","I leave bits of words out when I read.","I guess words when I do not know what they are.","I lose my place easily when I read.","I think that I read slower than other people in my class.","I struggle to answer questions based on reading texts.","I struggle to understand or make out what I am reading."]},
+  'writing-qs':{prefix:'w',items:["I find writing and spelling difficult.","I make more spelling mistakes than most others in my class.","When I write I spell words the way I think they sound.","I struggle with using proper grammar when I write.","I am told to use better punctuation when I am writing.","My teachers say it is difficult to understand what I write when they look at my spelling."]},
+  'speaking-qs':{prefix:'sp',items:["I think the way I speak and share my ideas is different to my classmates.","I use difficult words when I speak.","I find it difficult to say some words.","I find it difficult to listen when others speak to me.","I find it difficult to focus and concentrate when I am speaking.","I think I struggle to understand what people mean when they talk to me.","I need things to be repeated for me to understand.","I struggle to listen to and follow instructions.","It helps when instructions are simple and repeated.","I find it difficult to explain things in order when I tell a story.","I think that I go on a bit and ramble while I talk.","I struggle to stick to the point and go off on tangents.","I tend to rush when sharing because I am worried about forgetting what to say.","When I talk I say things a lot like uhm yeah but and then.","I think I interrupt conversations to say what I want to say."]},
+  'comm-qs':{prefix:'co',items:["I think I struggle to talk to other people.","It is difficult for me to take the lead with my mates when we play or do something.","I become upset when others do not follow or do what I say when I am in charge.","I find it difficult to negotiate and bargain with others.","I struggle with social banter and I become upset or withdrawn when I am not coping."]},
+  'thinking-qs':{prefix:'th',items:["I find it difficult to wait to do something or to have what I want.","I find it more difficult to concentrate than others.","I find it difficult when rules change when I am doing something.","When I find something difficult I just give up and move on.","I struggle to remember to do things.","I struggle to remember and recall what I must learn.","I am struggling to keep up with the pace of lessons and workload."]},
+  'daily-qs':{prefix:'da',items:["I struggle to go out to the shops town and around the neighbourhood.","I struggle to use public transport and to get myself where I need to go.","I struggle to use money and pay for things.","I struggle to plan and organise myself to get what I want."]}
+};
+const subjects=["Reading","Spelling","Typing","Maths","Science","PE","Art","RE","Design and Technology","History","Geography","Citizenship and PSHE","Something else I am good at"];
+const ratingLabels=['Not at all','Just a little','Often','Very often'];
+const store={};
+
+function buildRatingSection(id){
+  const c=document.getElementById(id);if(!c||c.dataset.built)return;c.dataset.built='1';
+  const{prefix,items}=ratingData[id];
+  items.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='rating-q';
+    d.innerHTML='<div class="rating-q-text">'+item+'</div><div class="rating-options">'+[0,1,2,3].map(v=>'<div class="rating-btn" id="rb_'+prefix+'_'+i+'_'+v+'" onclick="selectRating(\''+prefix+'\','+i+','+v+')"><span class="r-num">'+v+'</span><span class="r-label">'+ratingLabels[v]+'</span></div>').join('')+'</div>';
+    c.appendChild(d);
+  });
+}
+
+function selectRating(prefix,i,v){
+  for(let n=0;n<4;n++){const el=document.getElementById('rb_'+prefix+'_'+i+'_'+n);if(el)el.classList.toggle('selected',n===v);}
+  store[prefix+'_'+i]=v;
+}
+
+function buildSubjects(){
+  const c=document.getElementById('subjects-container');if(!c||c.dataset.built)return;c.dataset.built='1';
+  subjects.forEach((subj,i)=>{
+    const isCustom=(i===subjects.length-1);
+    const d=document.createElement('div');d.className='subj-block';
+    d.innerHTML=(isCustom?'<div class="field" style="margin-bottom:12px"><label for="subj_custom">What is it?</label><input type="text" id="subj_custom" placeholder="What are you good at?" oninput="store[\'subj_custom\']=this.value"></div>':'')
+      +'<div class="subj-name">'+(isCustom?'&#11088; ':'')+subj+'</div>'
+      +'<div class="slider-row"><span class="slider-lbl">Good at it</span><input type="range" min="1" max="10" value="5" id="sg_'+i+'" oninput="document.getElementById(\'sgv_'+i+'\').textContent=this.value;store[\'sg_'+i+'\']=this.value"><span class="slider-val" id="sgv_'+i+'">5</span></div>'
+      +'<div class="slider-row"><span class="slider-lbl">I like it</span><input type="range" min="1" max="10" value="5" id="sl_'+i+'" oninput="document.getElementById(\'slv_'+i+'\').textContent=this.value;store[\'sl_'+i+'\']=this.value"><span class="slider-val" id="slv_'+i+'">5</span></div>'
+      +'<div class="subj-because"><input type="text" id="sb_'+i+'" placeholder="I like '+(isCustom?'it':subj.toLowerCase())+' because..." oninput="store[\'sb_'+i+'\']=this.value"></div>';
+    c.appendChild(d);
+  });
+}
+
+function pickRadio(labelEl,name,value){
+  document.querySelectorAll('input[name="'+name+'"]').forEach(r=>r.closest('.radio-pill').classList.remove('checked'));
+  labelEl.classList.add('checked');store[name]=value;
+  if(name==='glasses')document.getElementById('glassesExtra').style.display=(value!=='No')?'block':'none';
+  if(name==='glassesWear')document.getElementById('glassesWhyField').style.display=(value==='No')?'block':'none';
+}
+
+let currentStep=0;
+function goTo(n){
+  if(n<0||n>=TOTAL_STEPS)return;
+  if(n===3)buildRatingSection('reading-qs');
+  if(n===4)buildRatingSection('writing-qs');
+  if(n===5)buildRatingSection('speaking-qs');
+  if(n===6)buildRatingSection('comm-qs');
+  if(n===7)buildRatingSection('thinking-qs');
+  if(n===8)buildRatingSection('daily-qs');
+  if(n===9)buildSubjects();
+  document.getElementById('step-'+currentStep).classList.remove('active');
+  currentStep=n;
+  document.getElementById('step-'+currentStep).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateProgress();updateDots();
+}
+
+function collectAll(){
+  document.querySelectorAll('input[type="text"],input[type="date"],input[type="number"],textarea').forEach(el=>{if(el.id)store[el.id]=el.value;});
+}
+
+function saveSection(n){
+  collectAll();
+  const b=document.getElementById('saved-'+n);
+  if(b){b.classList.add('show');setTimeout(()=>b.classList.remove('show'),2500);}
+  showToast('Progress saved!');
+}
+
+function saveAndNext(n){saveSection(n);setTimeout(()=>goTo(n+1),180);}
+
+function updateProgress(){
+  const pct=Math.round((currentStep/(TOTAL_STEPS-1))*100);
+  document.getElementById('topBarFill').style.width=pct+'%';
+  document.getElementById('topBarPct').textContent=pct+'%';
+  document.getElementById('topBarSteps').textContent=(currentStep+1)+' / '+TOTAL_STEPS;
+  document.getElementById('topBarSection').textContent=SECTION_NAMES[currentStep]||'';
+}
+
+function updateDots(){
+  const el=document.getElementById('stepDots');el.innerHTML='';
+  for(let i=0;i<TOTAL_STEPS;i++){const d=document.createElement('div');d.className='dot'+(i<currentStep?' done':'')+(i===currentStep?' current':'');el.appendChild(d);}
+}
+
+function gv(id){const el=document.getElementById(id);const v=el?el.value.trim():'';return v||(store[id]||'(not answered)');}
+function gr(name){return store[name]||'Not answered';}
+function rv(prefix,i){const v=store[prefix+'_'+i];return v!==undefined?v+' - '+ratingLabels[v]:'Not answered';}
+
+function buildAnswerText(){
+  collectAll();
+  let b='ALL ABOUT ME - iEP QUESTIONNAIRE\n';
+  b+='Completed: '+new Date().toLocaleDateString('en-GB')+'\n';
+  b+='--------------------------------------------------\n\n';
+  b+='PERSONAL DETAILS\n----------------------------\n';
+  b+='Name:            '+gv('pupilName')+'\n';
+  b+='Date of Birth:   '+gv('dob')+'\n';
+  b+='Date Completed:  '+gv('completionDate')+'\n';
+  b+='Age:             '+gv('ageYears')+' years '+gv('ageMonths')+' months\n';
+  b+='School Year:     '+gv('schoolYear')+'\n';
+  b+='School:          '+gv('school')+'\n';
+  b+='Teacher/Tutor:   '+gv('teacher')+'\n';
+  b+='Signed:          '+gv('signature')+'\n';
+  b+='Glasses:         '+gr('glasses')+'\n';
+  if(gr('glasses')!=='No'&&gr('glasses')!=='Not answered'){b+='Wears glasses:   '+gr('glassesWear')+'\n';if(gr('glassesWear')==='No')b+='Why not:         '+gv('glassesWhy')+'\n';}
+  b+='\nABOUT ME\n----------------------------\n';
+  b+='Important people:\n'+gv('importantPeople')+'\n\n';
+  b+='Hobbies / fun:\n'+gv('hobbies')+'\n\n';
+  b+='Easy at school:\n'+gv('easyAtSchool')+'\n\n';
+  b+='Difficult at school:\n'+gv('difficultAtSchool')+'\n\n';
+  b+='Type of reading:\n'+gv('readingType')+'\n\n';
+  b+='Reading difficulty:\n'+gv('readingDiff')+'\n\n';
+  b+='How to talk to me:\n'+gv('talkStyle')+'\n';
+  b+='Pets: '+gv('pets')+'\n';
+  [{label:'READING',key:'reading-qs'},{label:'WRITING AND SPELLING',key:'writing-qs'},{label:'SPEAKING AND LISTENING',key:'speaking-qs'},{label:'COMMUNICATION WITH OTHERS',key:'comm-qs'},{label:'THINKING AND LEARNING',key:'thinking-qs'},{label:'DAILY TASKS OUTSIDE SCHOOL',key:'daily-qs'}].forEach(sec=>{
+    const{prefix,items}=ratingData[sec.key];
+    b+='\n==================================================\n'+sec.label+'\n----------------------------\n';
+    items.forEach((item,i)=>{b+='* '+item+'\n  -> '+rv(prefix,i)+'\n';});
+  });
+  b+='\n==================================================\nSCHOOL SUBJECTS\n----------------------------\n';
+  subjects.forEach((subj,i)=>{
+    const isC=(i===subjects.length-1);
+    const name=isC&&store['subj_custom']?store['subj_custom']:subj;
+    const elG=document.getElementById('sg_'+i),elL=document.getElementById('sl_'+i),elB=document.getElementById('sb_'+i);
+    const good=(elG&&elG.value)?elG.value:(store['sg_'+i]||'5');
+    const like=(elL&&elL.value)?elL.value:(store['sl_'+i]||'5');
+    const because=(elB&&elB.value.trim())?elB.value.trim():(store['sb_'+i]||'(not answered)');
+    b+='\n'+name+'\n  Good at it: '+good+'/10   Likes it: '+like+'/10\n  Because: '+because+'\n';
+  });
+  b+='\n==================================================\nFINAL QUESTIONS\n----------------------------\n';
+  b+='How adults can help:\n'+gv('adultsHelp')+'\n\n';
+  b+='Dream job:\n'+gv('dreamJob')+'\n\n';
+  b+='Anything else for adults to know:\n'+gv('anythingElse')+'\n\n';
+  b+='Questions:\n'+gv('questions')+'\n';
+  b+='\n--------------------------------------------------\nAll About Me iEP Questionnaire (c) POPS Oct 2025\n';
+  return b;
+}
+
+function copyText(text){
+  return new Promise((resolve,reject)=>{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(resolve).catch(()=>fallbackCopy(text)?resolve():reject());}
+    else{fallbackCopy(text)?resolve():reject();}
+  });
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0;top:0;left:0;width:1px;height:1px';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');document.body.removeChild(ta);return true;}catch(e){document.body.removeChild(ta);return false;}
+}
+
+function sendEmail(){
+  const ep=(document.getElementById('epEmail')&&document.getElementById('epEmail').value.trim())||store['epEmail']||'';
+  const pupil=(document.getElementById('pupilEmail')&&document.getElementById('pupilEmail').value.trim())||store['pupilEmail']||'';
+  if(!ep&&!pupil){showToast('Please enter at least one email address!');return;}
+  collectAll();
+  const text=buildAnswerText();
+  const pName=gv('pupilName');
+  const nameStr=(pName!=='(not answered)')?' - '+pName:'';
+  const subject='All About Me - iEP Questionnaire'+nameStr;
+  const toList=[ep,pupil].filter(Boolean).join(',');
+  copyText(text).then(()=>showToast('Answers copied! Paste into the email body now.')).catch(()=>showAnswersModal());
+  const shortBody='Hi,\n\nPlease find my All About Me iEP questionnaire answers below.\n\n[PASTE YOUR ANSWERS HERE - press Ctrl+V or Cmd+V]\n\nThanks,\n'+(pName!=='(not answered)'?pName:'');
+  const mailto='mailto:'+encodeURIComponent(toList)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(shortBody);
+  const a=document.createElement('a');a.href=mailto;a.style.display='none';
+  document.body.appendChild(a);a.click();setTimeout(()=>document.body.removeChild(a),500);
+}
+
+function showAnswersModal(){
+  collectAll();const text=buildAnswerText();
+  document.getElementById('modalBody').textContent=text;
+  document.getElementById('modalOverlay').classList.add('open');
+  copyText(text).then(()=>showToast('Copied to clipboard!')).catch(()=>{});
+}
+function copyFromModal(){
+  const text=document.getElementById('modalBody').textContent;
+  copyText(text).then(()=>showToast('Copied!')).catch(()=>showToast('Select all text above and copy manually'));
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+let toastTimer;
+function showToast(msg){
+  clearTimeout(toastTimer);const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+document.getElementById('completionDate').value=new Date().toISOString().split('T')[0];
+document.addEventListener('input',e=>{if(e.target&&e.target.id)store[e.target.id]=e.target.value;});
+updateDots();updateProgress();
+</script>
+
+</body>
+</html>
